@@ -284,3 +284,158 @@ footer {
         gap: 10px;
     }
 }
+
+.player-controls,
+.record-panel {
+    margin-top: 18px;
+    padding: 17px;
+
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow: inset 0 1px rgba(255,255,255,0.16), 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.transport-row {
+    display: grid;
+
+    grid-template-columns: 42px 40px minmax(0, 1fr) 40px;
+
+    align-items: center;
+    gap: 12px;
+}
+
+.glass-control {
+    padding: 10px 15px;
+
+    color: white;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.19);
+    border-radius: 12px;
+
+    backdrop-filter: blur(15px);
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.glass-control:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.glass-control:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.play-button {
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    font-size: 15px;
+}
+
+.time-label {
+    color: #bdbdbd;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+#seekBar {
+    width: 100%;
+    height: 5px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border-radius: 20px;
+    outline: none;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        to right,
+        white var(--progress, 0%),
+        rgba(255,255,255,0.16) var(--progress, 0%)
+    );
+}
+
+#seekBar::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: white;
+    box-shadow: 0 0 12px rgba(255,255,255,0.5);
+}
+
+#seekBar::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: white;
+}
+
+.volume-row {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 17px;
+}
+
+#volumeSlider {
+    width: 120px;
+    accent-color: white;
+    cursor: pointer;
+}
+
+.record-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.record-heading h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+#recordingStatus {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.record-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+#startRecordingButton {
+    background: rgba(255, 255, 255, 0.13);
+}
+
+#stopRecordingButton {
+    background: rgba(255, 255, 255, 0.055);
+}
