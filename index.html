@@ -27,7 +27,7 @@
 
                 <div class="visualizer-stage">
                     <div class="visualizer-label">
-                        <span>MY/OUR FREQUENCY SPECTRUM</span>
+                        <span>Frequency Spectrum</span>
                     </div>
 
                     <canvas id="canvas" width="1000" height="320" aria-label="live audio frequency visualization"></canvas>
@@ -35,14 +35,16 @@
 
                 <div class="upload-row">
                     <label class="upload-button">
-                        <span>+ Choose a song</span>
+                        <span class="upload-icon">＋</span>
+                        <span>Choose audio</span>
                         <input type="file" id="file" accept="audio/*" class="file-input">
                     </label>
 
-                    <span id="fileName">
-                        No track selected
-                    </span>
-                </div>
+                <span id="fileName" class="file-name">
+                    No track selected
+                </span>
+
+            </div>
 
                 <audio id="audio" preload="metadata"></audio>
                 <div class="player-controls">
