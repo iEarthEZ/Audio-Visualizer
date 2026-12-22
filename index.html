@@ -44,7 +44,46 @@
                     </span>
                 </div>
 
-                <audio id="audio" controls preload="metadata"></audio>
+                <audio id="audio" preload="metadata"></audio>
+                <div class="player-controls">
+                    <div class="transport-row">
+                        <button id="playButton" class="glass-control play-button" disabled>
+                            <!-- add playbutton symbol or smth here-->>
+
+                        </button>
+
+                        <span id="currentTime" class="time-label">0:00</span>
+
+                        <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="seek through audio">
+
+                        <span id="duration" class="time-label">0:00</span>
+                    </div>
+
+                    <div class="volume-row">
+                        <button id="muteButton" class="glass-control">
+                            Mute X
+                        </button>
+
+                        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+                    </div>
+                </div>
+
+                <section class="record-panel">
+                    <div class="record-heading">
+                        <h3>Microphone</h3>
+                        <span id="recordingStatus">Ready</span>
+                    </div>
+
+                    <div class="record-buttons">
+                        <button id="startRecordingButton" class="glass-control">
+                            ● Record
+                        </button>
+
+                        <button id="stopRecordingButton" class="glass-control" disabled>
+                            ■ Stop
+                        </button>
+                    </div>
+                </section>
             </section>
 
             <footer>
