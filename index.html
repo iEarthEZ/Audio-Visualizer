@@ -2,70 +2,52 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>My Audio Visualizer</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Mistlewave</title>
+        <link ref="stylesheet" href="style.css">
+        <script src="script.js" defer></script>
     </head>
 
     <body>
-        <input type="file" id="file" accept="audio/*">
-        <audio id="audio" controls></audio>
-        <canvas id="canvas" width="800" height="300"></canvas>
+        <div class="snowfall" aria-hidden="true"></div>
+        <main class="app-shell">
+            <header class="topbar">
+                <div class="brand">
+                    <h1>Mistlewave</h1>
+                </div>
+            </header>
+            
+            <section class="player-card">
+                <div class="card-heading">
+                    <h2>Audio Visualizer</h2>
+                </div>
 
-        <script>
-            const file = document.getElementById("file");
-            const audio = document.getElementById("audio");
-            const canvas = document.getElementById("canvas");
-            const ctx = canvas.getContext("2d");
+                <div class="visualizer-stage">
+                    <div class="visualizer-label">
+                        <span>FREQUENCY SPECTRUM</span>
+                    </div>
 
-            file.onchange = () => {
-                if(!file.files.length) return;
+                    <canvas id="canvas" width="1000" height="320" aria-label="live audio frequency visualization"></canvas>
+                </div>
 
-                audio.src = URL.createObjectURL(file.files[0]);
-            };
+                <div class="upload-row">
+                    <label class="upload-button">
+                        <span>+ Choose a song</span>
+                        <input type="file" id="file" accept="audio/*" class="file-input">
+                    </label>
 
-            let audioCtx;
-            let analyzer;
-            let data;
+                    <span id="fileName">
+                        No track selected
+                    </span>
+                </div>
 
-            audio.onplay = () => {
-                if(!audioCtx) {
-                    audioCtx = new AudioContext();
+                <audio id="audio" controls preload="metadata"></audio>
+            </section>
 
-                    const source = audioCtx.createMediaElementSource(audio);
-                    analyzer = audioCtx.createAnalyser();
-
-                    source.connect(analyzer);
-                    analyzer.connect(audioCtx.destination);
-
-                    analyzer.fftSize = 128;
-
-                    data = new Uint8Array(analyzer.frequencyBinCount);
-
-                    draw();
-                }
-
-                audio.resume();
-            };
-
-            function draw() {
-                analyzer.getByteFrequencyData(data);
-
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                const barWidth = canvas.width / data.length;
-
-                for (let i = 0; i < data.length; i++) {
-                    const height = data[i];
-
-                    ctx.fillRect(
-                        i * barWidth,
-                        canvas.height - height,
-                        barWidth - 1,
-                        height
-                    );
-                }
-
-                requestAnimationFrame(draw);
-            }
-        </script>
+            <footer>
+                <p>Made by iEarth60 :]</p>
+            </footer>
+        </main>
     </body>
 </html>
